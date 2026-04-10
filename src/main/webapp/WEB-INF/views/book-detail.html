@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Chi tiet sach</h2>
+
+    <div>
+        <p><strong>ID:</strong> <span th:text="${book.id}">1</span></p>
+        <p><strong>Ten sach:</strong> <span th:text="${book.title}">Book title</span></p>
+        <p><strong>Tac gia:</strong> <span th:text="${book.author}">Author</span></p>
+        <p><strong>Gia ban:</strong> <span th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}">300000</span> VND</p>
+        <a th:href="@{/books}">Quay lai danh sach</a>
+    </div>
+
+</body>
+</html>
+

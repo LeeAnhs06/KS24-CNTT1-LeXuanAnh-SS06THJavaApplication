@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Khong tim thay sach</h2>
+
+    <div>
+        <p th:text="'Khong tim thay sach voi ma: ' + ${bookId}">Khong tim thay sach</p>
+        <a th:href="@{/books}">Quay lai danh sach</a>
+    </div>
+
+<small>Internal Book Store Management</small>
+</body>
+</html>
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>Danh sach sach</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ten sach</th>
+            <th>Tac gia</th>
+            <th>Gia ban (VND)</th>
+            <th>Chi tiet</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}" th:style="${book.price >= 300000} ? 'color:red; font-weight:bold;' : ''">
+            <td th:text="${book.id}">1</td>
+            <td th:text="${book.title}">Book title</td>
+            <td th:text="${book.author}">Author</td>
+            <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}">300000</td>
+            <td>
+                <a th:href="@{/books/{id}(id=${book.id})}">Xem chi tiet</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
+
